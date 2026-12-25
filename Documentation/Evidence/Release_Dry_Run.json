@@ -1,0 +1,66 @@
+{
+  "archive_sha256": "b6dac68026bd0520e0363a0f69e6f727531346b6f90ebcab5660cb124de18020",
+  "executable_sha256": "9f4c311e8e50aa400f615142df9f53ae4503aba6319e2890c355bb51043a2f40",
+  "source_sha256": "9e60c7f0df04c14f85079e59aadc6d67880814e411b4870402305a9fed7f24c6",
+  "dependency_lock_sha256": "bdea7651413863deb3559b19de2929eacb762a6b99c8c9323c0f4265e7700b99",
+  "system_only_path": "C:\\WINDOWS\\System32;C:\\WINDOWS",
+  "developer_commands_resolved": [],
+  "bundled_python_runtime": "_internal/python314.dll",
+  "zip_file_count": 101,
+  "demo": {
+    "version": 1,
+    "cut_byte": 90,
+    "end_time_ms": 20,
+    "timing_basis": "simulated",
+    "status": "incomplete",
+    "reason": "partial_frame",
+    "error_byte": null,
+    "early": {
+      "commits": [
+        {
+          "asset_tag": "A-101",
+          "location": "Rack A",
+          "frame_end_byte": 59,
+          "time_ms": 10
+        }
+      ],
+      "first_commit_ms": 10
+    },
+    "strict": {
+      "commits": [],
+      "first_commit_ms": null
+    }
+  },
+  "full_user_walkthrough": {
+    "version": 1,
+    "cut_byte": 92,
+    "end_time_ms": 30,
+    "timing_basis": "simulated",
+    "status": "complete",
+    "reason": "validated_terminal",
+    "error_byte": null,
+    "early": {
+      "commits": [
+        {
+          "asset_tag": "A-101",
+          "location": "Rack A",
+          "frame_end_byte": 59,
+          "time_ms": 10
+        }
+      ],
+      "first_commit_ms": 10
+    },
+    "strict": {
+      "commits": [
+        {
+          "asset_tag": "A-101",
+          "location": "Rack A",
+          "frame_end_byte": 59,
+          "time_ms": 30
+        }
+      ],
+      "first_commit_ms": 30
+    }
+  },
+  "completed_utc": "2026-12-25T12:45:18.042452+00:00"
+}

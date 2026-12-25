@@ -1,0 +1,417 @@
+{
+  "candidate": "MAJ-20261211-03-R02",
+  "source_revision": "Intake and delivery plan R0",
+  "time": "2026-12-25T20:40:57+08:00",
+  "python": "3.11.5",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "jq_version": "jq-1.8.2",
+  "jq_sha256": "a6fc67fedaf9128a3309a1e2ebb8b986aeccf70122ee46d2cb4849e423f0c627",
+  "command": "jq-windows-amd64.exe -b -c --seq .",
+  "base_frame_lengths": [
+    59,
+    62,
+    33
+  ],
+  "base_schedule": [
+    {
+      "end_byte": 59,
+      "arrival_ms": 10
+    },
+    {
+      "end_byte": 121,
+      "arrival_ms": 20
+    },
+    {
+      "end_byte": 154,
+      "arrival_ms": 30
+    }
+  ],
+  "base_end_ms": 30,
+  "timing_scope": "Reference times come from the declared schedule. Study ran jq over each exact byte prefix. No measured latency comparisons.",
+  "results": [
+    {
+      "case": "complete",
+      "byte_length": 154,
+      "input_sha256": "d2aa53b22a00e913583b8134576edf439161c1b8ffce38d65b44ccda4db373f5",
+      "expected_status": "complete",
+      "expected_early_commit_ms": {
+        "A-101": 10,
+        "B-102": 20
+      },
+      "expected_strict_commit_ms": {
+        "A-101": 30,
+        "B-102": 30
+      },
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22422d313032222c226c6f636174696f6e223a2244c3a970c3b4742042227d0a1e7b226b696e64223a22656e64222c227265636f72645f636f756e74223a327d0a",
+      "jq_stderr": "",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        },
+        {
+          "kind": "record",
+          "asset_tag": "B-102",
+          "location": "Dépôt B"
+        },
+        {
+          "kind": "end",
+          "record_count": 2
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101",
+        "B-102"
+      ],
+      "jq_extra_record_candidates_after_shape_check": []
+    },
+    {
+      "case": "mid_record_b",
+      "byte_length": 101,
+      "input_sha256": "97846167a52b206b3fd00473327f7607d949f992a5df65d50520af2514c35430",
+      "expected_status": "incomplete",
+      "expected_early_commit_ms": {
+        "A-101": 10
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a",
+      "jq_stderr": "jq: ignoring parse error: Unfinished string at EOF at line 2, column 42",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101"
+      ],
+      "jq_extra_record_candidates_after_shape_check": []
+    },
+    {
+      "case": "utf8_cut_b",
+      "byte_length": 111,
+      "input_sha256": "d2d6d596f54888dd3952caa2e4af9dc23341df63047571a762077ea38e9526e2",
+      "expected_status": "incomplete",
+      "expected_early_commit_ms": {
+        "A-101": 10
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a",
+      "jq_stderr": "jq: ignoring parse error: Unfinished string at EOF at line 2, column 52",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101"
+      ],
+      "jq_extra_record_candidates_after_shape_check": []
+    },
+    {
+      "case": "missing_lf_a",
+      "byte_length": 58,
+      "input_sha256": "c8e165481d6331c852a693b920911ea42bfdb2fff558296e8f0aacb97e94701a",
+      "expected_status": "incomplete",
+      "expected_early_commit_ms": {},
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a",
+      "jq_stderr": "",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101"
+      ],
+      "jq_extra_record_candidates_after_shape_check": [
+        "A-101"
+      ]
+    },
+    {
+      "case": "missing_lf_b",
+      "byte_length": 120,
+      "input_sha256": "fa992c0d907d9c038d935eb2be965e81c26e2da2a9dad25ce071f3c068d1638f",
+      "expected_status": "incomplete",
+      "expected_early_commit_ms": {
+        "A-101": 10
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22422d313032222c226c6f636174696f6e223a2244c3a970c3b4742042227d0a",
+      "jq_stderr": "",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        },
+        {
+          "kind": "record",
+          "asset_tag": "B-102",
+          "location": "Dépôt B"
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101",
+        "B-102"
+      ],
+      "jq_extra_record_candidates_after_shape_check": [
+        "B-102"
+      ]
+    },
+    {
+      "case": "missing_terminal",
+      "byte_length": 121,
+      "input_sha256": "0442231616876cbceca4c967eee0890719a3fb5a7bea7242cf12d11417806d59",
+      "expected_status": "incomplete",
+      "expected_early_commit_ms": {
+        "A-101": 10,
+        "B-102": 20
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22422d313032222c226c6f636174696f6e223a2244c3a970c3b4742042227d0a",
+      "jq_stderr": "",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        },
+        {
+          "kind": "record",
+          "asset_tag": "B-102",
+          "location": "Dépôt B"
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101",
+        "B-102"
+      ],
+      "jq_extra_record_candidates_after_shape_check": []
+    },
+    {
+      "case": "schema_invalid_b",
+      "byte_length": 144,
+      "input_sha256": "744a034ec0180a284c0f77fb663f4e9bed68777e6128faac1f258965c8e2fbed",
+      "expected_status": "invalid",
+      "expected_early_commit_ms": {
+        "A-101": 10
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22422d313032222c226c6f636174696f6e223a377d0a1e7b226b696e64223a22656e64222c227265636f72645f636f756e74223a327d0a",
+      "jq_stderr": "",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        },
+        {
+          "kind": "record",
+          "asset_tag": "B-102",
+          "location": 7
+        },
+        {
+          "kind": "end",
+          "record_count": 2
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101"
+      ],
+      "jq_extra_record_candidates_after_shape_check": []
+    },
+    {
+      "case": "utf8_invalid_b",
+      "byte_length": 153,
+      "input_sha256": "8f5a74da25e2bae619041fbfa258d0d63e23dcf558fbfbbcd7387d8c9fe2f828",
+      "expected_status": "invalid",
+      "expected_early_commit_ms": {
+        "A-101": 10
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22422d313032222c226c6f636174696f6e223a2244efbfbd70c3b4742042227d0a1e7b226b696e64223a22656e64222c227265636f72645f636f756e74223a327d0a",
+      "jq_stderr": "",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        },
+        {
+          "kind": "record",
+          "asset_tag": "B-102",
+          "location": "D�pôt B"
+        },
+        {
+          "kind": "end",
+          "record_count": 2
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101",
+        "B-102"
+      ],
+      "jq_extra_record_candidates_after_shape_check": [
+        "B-102"
+      ]
+    },
+    {
+      "case": "duplicate_key_b",
+      "byte_length": 178,
+      "input_sha256": "43de93386664cd42c68b8b80f3248dd51e30a01d0eec632486be15e6d0d50d7d",
+      "expected_status": "invalid",
+      "expected_early_commit_ms": {
+        "A-101": 10
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22422d313032222c226c6f636174696f6e223a2244c3a970c3b4742042227d0a1e7b226b696e64223a22656e64222c227265636f72645f636f756e74223a327d0a",
+      "jq_stderr": "",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        },
+        {
+          "kind": "record",
+          "asset_tag": "B-102",
+          "location": "Dépôt B"
+        },
+        {
+          "kind": "end",
+          "record_count": 2
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101",
+        "B-102"
+      ],
+      "jq_extra_record_candidates_after_shape_check": [
+        "B-102"
+      ]
+    },
+    {
+      "case": "malformed_before_b",
+      "byte_length": 174,
+      "input_sha256": "21637ef59c7dee5fbd59ecd89c85edacd981d813930ff0d7cfca9f9f87ac513f",
+      "expected_status": "invalid",
+      "expected_early_commit_ms": {
+        "A-101": 10
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22422d313032222c226c6f636174696f6e223a2244c3a970c3b4742042227d0a1e7b226b696e64223a22656e64222c227265636f72645f636f756e74223a327d0a",
+      "jq_stderr": "jq: ignoring parse error: Expected another key-value pair at line 2, column 19 (need RS to resync)",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        },
+        {
+          "kind": "record",
+          "asset_tag": "B-102",
+          "location": "Dépôt B"
+        },
+        {
+          "kind": "end",
+          "record_count": 2
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101",
+        "B-102"
+      ],
+      "jq_extra_record_candidates_after_shape_check": [
+        "B-102"
+      ]
+    },
+    {
+      "case": "terminal_wrong_count",
+      "byte_length": 154,
+      "input_sha256": "218538440c6810c391f908e30adcc3d075e524b62a9b4e8bc5c7e98ee8f6b29a",
+      "expected_status": "invalid",
+      "expected_early_commit_ms": {
+        "A-101": 10,
+        "B-102": 20
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22422d313032222c226c6f636174696f6e223a2244c3a970c3b4742042227d0a1e7b226b696e64223a22656e64222c227265636f72645f636f756e74223a337d0a",
+      "jq_stderr": "",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        },
+        {
+          "kind": "record",
+          "asset_tag": "B-102",
+          "location": "Dépôt B"
+        },
+        {
+          "kind": "end",
+          "record_count": 3
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101",
+        "B-102"
+      ],
+      "jq_extra_record_candidates_after_shape_check": []
+    },
+    {
+      "case": "terminal_with_trailing_byte",
+      "byte_length": 155,
+      "input_sha256": "6a8381459d8523655af8a7f66da298597e012dbdb19af0a807a031ff0a70dcfb",
+      "expected_status": "invalid",
+      "expected_early_commit_ms": {
+        "A-101": 10,
+        "B-102": 20
+      },
+      "expected_strict_commit_ms": {},
+      "jq_exit": 0,
+      "jq_stdout_hex": "1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22412d313031222c226c6f636174696f6e223a225261636b2041227d0a1e7b226b696e64223a227265636f7264222c2261737365745f746167223a22422d313032222c226c6f636174696f6e223a2244c3a970c3b4742042227d0a1e7b226b696e64223a22656e64222c227265636f72645f636f756e74223a327d0a",
+      "jq_stderr": "",
+      "jq_objects": [
+        {
+          "kind": "record",
+          "asset_tag": "A-101",
+          "location": "Rack A"
+        },
+        {
+          "kind": "record",
+          "asset_tag": "B-102",
+          "location": "Dépôt B"
+        },
+        {
+          "kind": "end",
+          "record_count": 2
+        }
+      ],
+      "jq_records_accepted_by_r0_shape_check": [
+        "A-101",
+        "B-102"
+      ],
+      "jq_extra_record_candidates_after_shape_check": []
+    }
+  ]
+}

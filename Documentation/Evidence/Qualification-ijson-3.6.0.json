@@ -1,0 +1,359 @@
+{
+  "candidate": "MAJ-20261211-03-R02",
+  "source_revision": "Intake and delivery plan R0",
+  "time": "2026-12-25T20:44:32+08:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.11",
+  "ijson_backend": "yajl2_c",
+  "versions": {
+    "attrs": "26.1.0",
+    "ijson": "3.6.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.12.2"
+  },
+  "units": "Simulated milliseconds from shared chunk schedule",
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "const": "record"
+      },
+      "asset_tag": {
+        "type": "string",
+        "minLength": 1
+      },
+      "location": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "kind",
+      "asset_tag",
+      "location"
+    ],
+    "additionalProperties": false
+  },
+  "results": [
+    {
+      "case": "complete",
+      "cut_byte": 133,
+      "eof_ms": 30,
+      "time_points": [
+        {
+          "end_byte": 69,
+          "arrival_ms": 9
+        },
+        {
+          "end_byte": 70,
+          "arrival_ms": 10
+        },
+        {
+          "end_byte": 112,
+          "arrival_ms": 20
+        },
+        {
+          "end_byte": 122,
+          "arrival_ms": 25
+        },
+        {
+          "end_byte": 131,
+          "arrival_ms": 27
+        },
+        {
+          "end_byte": 133,
+          "arrival_ms": 30
+        }
+      ],
+      "input_sha256": "414da6fc404437f9d136a7a5b8f3b6eb8f21cc1cddf2a10deb5b345918eae2cb",
+      "expected_early": [
+        [
+          "A-101",
+          10
+        ],
+        [
+          "B-102",
+          27
+        ]
+      ],
+      "actual_early": [
+        [
+          "A-101",
+          10
+        ],
+        [
+          "B-102",
+          27
+        ]
+      ],
+      "expected_strict": [
+        [
+          "A-101",
+          30
+        ],
+        [
+          "B-102",
+          30
+        ]
+      ],
+      "actual_strict": [
+        [
+          "A-101",
+          30
+        ],
+        [
+          "B-102",
+          30
+        ]
+      ],
+      "ijson_parse_issue": null,
+      "ijson_rejected_assets": [],
+      "strict_issue": null
+    },
+    {
+      "case": "cut_after_item_a_closes",
+      "cut_byte": 70,
+      "eof_ms": 10,
+      "time_points": [
+        {
+          "end_byte": 69,
+          "arrival_ms": 9
+        },
+        {
+          "end_byte": 70,
+          "arrival_ms": 10
+        }
+      ],
+      "input_sha256": "6ae85790ee62e0c38fe081b6f3416bb220514238a058c5cc2ed33be886684204",
+      "expected_early": [
+        [
+          "A-101",
+          10
+        ]
+      ],
+      "actual_early": [
+        [
+          "A-101",
+          10
+        ]
+      ],
+      "expected_strict": [],
+      "actual_strict": [],
+      "ijson_parse_issue": {
+        "phase": "close",
+        "name": "IncompleteJSONError",
+        "message": "parse error: premature EOF\n                                       \n                     (right here) ------^"
+      },
+      "ijson_rejected_assets": [],
+      "strict_issue": {
+        "phase": "decode",
+        "name": "JSONDecodeError",
+        "message": "Expecting ',' delimiter: line 1 column 71 (char 70)"
+      }
+    },
+    {
+      "case": "cut_inside_item_b",
+      "cut_byte": 112,
+      "eof_ms": 20,
+      "time_points": [
+        {
+          "end_byte": 69,
+          "arrival_ms": 9
+        },
+        {
+          "end_byte": 70,
+          "arrival_ms": 10
+        },
+        {
+          "end_byte": 112,
+          "arrival_ms": 20
+        }
+      ],
+      "input_sha256": "535d142c436c294462ec57f28a5beb513c0b2ceb255f1ad788636f3b28650fe1",
+      "expected_early": [
+        [
+          "A-101",
+          10
+        ]
+      ],
+      "actual_early": [
+        [
+          "A-101",
+          10
+        ]
+      ],
+      "expected_strict": [],
+      "actual_strict": [],
+      "ijson_parse_issue": {
+        "phase": "close",
+        "name": "IncompleteJSONError",
+        "message": "parse error: premature EOF\n                                       \n                     (right here) ------^"
+      },
+      "ijson_rejected_assets": [],
+      "strict_issue": {
+        "phase": "decode",
+        "name": "JSONDecodeError",
+        "message": "Unterminated string starting at: line 1 column 109 (char 108)"
+      }
+    },
+    {
+      "case": "cut_inside_utf8_item_b",
+      "cut_byte": 122,
+      "eof_ms": 25,
+      "time_points": [
+        {
+          "end_byte": 69,
+          "arrival_ms": 9
+        },
+        {
+          "end_byte": 70,
+          "arrival_ms": 10
+        },
+        {
+          "end_byte": 112,
+          "arrival_ms": 20
+        },
+        {
+          "end_byte": 122,
+          "arrival_ms": 25
+        }
+      ],
+      "input_sha256": "de9af0a630b9e91dcdd237249eb010ab1dde14a28a953802d67bcf07fc554f18",
+      "expected_early": [
+        [
+          "A-101",
+          10
+        ]
+      ],
+      "actual_early": [
+        [
+          "A-101",
+          10
+        ]
+      ],
+      "expected_strict": [],
+      "actual_strict": [],
+      "ijson_parse_issue": {
+        "phase": "close",
+        "name": "IncompleteJSONError",
+        "message": "lexical error: invalid bytes in UTF8 string.\n                                       \n                     (right here) ------^"
+      },
+      "ijson_rejected_assets": [],
+      "strict_issue": {
+        "phase": "decode",
+        "name": "UnicodeDecodeError",
+        "message": "'utf-8' codec can't decode byte 0xc3 in position 121: unexpected end of data"
+      }
+    },
+    {
+      "case": "cut_after_b_before_envelope_closes",
+      "cut_byte": 131,
+      "eof_ms": 27,
+      "time_points": [
+        {
+          "end_byte": 69,
+          "arrival_ms": 9
+        },
+        {
+          "end_byte": 70,
+          "arrival_ms": 10
+        },
+        {
+          "end_byte": 112,
+          "arrival_ms": 20
+        },
+        {
+          "end_byte": 122,
+          "arrival_ms": 25
+        },
+        {
+          "end_byte": 131,
+          "arrival_ms": 27
+        }
+      ],
+      "input_sha256": "2c28b2d378f105b4aa1a884efd5ca57ba286874aa3b13b4624ef5ab4f1541447",
+      "expected_early": [
+        [
+          "A-101",
+          10
+        ],
+        [
+          "B-102",
+          27
+        ]
+      ],
+      "actual_early": [
+        [
+          "A-101",
+          10
+        ],
+        [
+          "B-102",
+          27
+        ]
+      ],
+      "expected_strict": [],
+      "actual_strict": [],
+      "ijson_parse_issue": {
+        "phase": "close",
+        "name": "IncompleteJSONError",
+        "message": "parse error: premature EOF\n                                       \n                     (right here) ------^"
+      },
+      "ijson_rejected_assets": [],
+      "strict_issue": {
+        "phase": "decode",
+        "name": "JSONDecodeError",
+        "message": "Expecting ',' delimiter: line 1 column 130 (char 129)"
+      }
+    },
+    {
+      "case": "complete_with_schema_invalid_item_b",
+      "cut_byte": 123,
+      "eof_ms": 30,
+      "time_points": [
+        {
+          "end_byte": 69,
+          "arrival_ms": 9
+        },
+        {
+          "end_byte": 70,
+          "arrival_ms": 10
+        },
+        {
+          "end_byte": 121,
+          "arrival_ms": 27
+        },
+        {
+          "end_byte": 123,
+          "arrival_ms": 30
+        }
+      ],
+      "input_sha256": "6174f5cd876271c5e0401f34d8f755cb7616bda36ff65e937214a74de114d9ea",
+      "expected_early": [
+        [
+          "A-101",
+          10
+        ]
+      ],
+      "actual_early": [
+        [
+          "A-101",
+          10
+        ]
+      ],
+      "expected_strict": [],
+      "actual_strict": [],
+      "ijson_parse_issue": null,
+      "ijson_rejected_assets": [
+        "B-102"
+      ],
+      "strict_issue": {
+        "phase": "validate",
+        "name": "ValidationError",
+        "message": "7 is not of type 'string'"
+      }
+    }
+  ]
+}
